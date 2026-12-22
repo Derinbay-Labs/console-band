@@ -3,9 +3,10 @@
 import { readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const BUDGET_KB = 150;
-const out = new URL("../out", import.meta.url).pathname;
+const out = fileURLToPath(new URL("../out", import.meta.url));
 let failed = false;
 
 for (const locale of ["en", "tr"]) {
